@@ -1,0 +1,12 @@
+# Simulation outputs
+T*/
+EoS_plots_quantum/
+quantum_correction_results.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
