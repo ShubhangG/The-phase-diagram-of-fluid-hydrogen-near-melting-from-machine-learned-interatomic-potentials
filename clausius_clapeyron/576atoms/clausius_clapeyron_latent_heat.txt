@@ -1,0 +1,9 @@
+# Clausius-Clapeyron latent heat from solid/liquid NPT (576 atoms, M29)
+# Melting line used for Tm: Tm = 1796 + (P-185)/(-0.217)  [K, GPa]
+# L = H_liquid(Tm) - H_solid(Tm),  H = U + P V / (160.21766208 eV/Å^3 per GPa)
+# dP/dT = L / (Tm * ΔV) * 160.21766208   [GPa/K]
+# Linear fits also saved to p{P}/P{P}_linear_fits.txt
+# columns: P_GPa  Tm_K  L_eV_per_atom  dPdT_GPa_per_K  deltaV_A3_per_atom  L_eV_total
+200.0  1726.875576  1.64903472e-01  -2.09913931e-01  -7.28849539e-02  9.49844001e+01
+220.0  1634.709677  1.64978841e-01  -2.42684680e-01  -6.66278261e-02  9.50278125e+01
+240.0  1542.543779  1.63116414e-01  -2.89489952e-01  -5.85244123e-02  9.39550543e+01

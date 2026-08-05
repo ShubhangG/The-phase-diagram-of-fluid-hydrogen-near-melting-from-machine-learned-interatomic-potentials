@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\sisetup{detect-all}
+
+\title{Clausius--Clapeyron latent heat from solid / atomic-liquid NPT\\
+\large M29 classical MLIAP, $N{=}576$ atoms}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setup}
+NPT simulations were run separately from HCP solid and atomic-liquid starting
+configurations along the melting line above the triple point
+($P_t{=}185\,\mathrm{GPa}$, $T_t{=}1796\,\mathrm{K}$) with input slope
+\begin{equation}
+  \frac{\mathrm{d}P}{\mathrm{d}T}\Big|_{\mathrm{input}} = -0.217\,\mathrm{GPa\,K^{-1}}.
+\end{equation}
+Melting temperatures follow
+\begin{equation}
+  T_m(P) = T_t + \frac{P-P_t}{(\mathrm{d}P/\mathrm{d}T)_{\mathrm{input}}}.
+\end{equation}
+Pressures $P\in\{200,220,240\}\,\mathrm{GPa}$ were scanned with
+$T\in[T_m{-}50,\,T_m{+}50]\,\mathrm{K}$ in steps of $20\,\mathrm{K}$
+($6$ temperatures $\times$ $2$ phases $= 36$ runs). Each run was $5\,\mathrm{ps}$
+NPT (timestep $0.5\,\mathrm{fs}$).
+
+After discarding the first $20\%$ of each trajectory, block averages used
+$10$ contiguous blocks; reported uncertainties are standard errors of the
+block means (SEM).
+
+\section{Analysis}
+For each $(P,T)$ point we obtain block-averaged pressure, internal energy
+$U{=}E_{\mathrm{pot}}+E_{\mathrm{kin}}$, volume $V$, and temperature.
+Linear fits $U(T)$, $V(T)$, and enthalpy
+\begin{equation}
+  H = U + \frac{PV}{160.21766208\,\mathrm{eV\,\AA^{-3}\,GPa^{-1}}}
+\end{equation}
+are performed separately for solid and liquid. Evaluating at $T_m$ gives
+\begin{align}
+  L &= H_{\mathrm{liq}}(T_m)-H_{\mathrm{sol}}(T_m), \\
+  \Delta V &= V_{\mathrm{liq}}(T_m)-V_{\mathrm{sol}}(T_m), \\
+  \frac{\mathrm{d}P}{\mathrm{d}T}
+    &= \frac{L}{T_m\,\Delta V}\times 160.21766208
+       \quad[\mathrm{GPa\,K^{-1}}].
+\end{align}
+Fit coefficients are saved in \texttt{p\{P\}/P\{P\}\_linear\_fits.txt}.
+
+\section{Results at the melting line}
+\begin{table}[ht]
+\centering
+\caption{Latent heat and Clausius--Clapeyron slope at $T_m$.
+Input melting slope was $-0.217\,\mathrm{GPa\,K^{-1}}$.
+$\Delta V<0$ (liquid denser than solid) is consistent with a negative
+melting slope when $L>0$.}
+\label{tab:summary}
+\begin{tabular}{rrrrrr}
+\toprule
+$P$ (GPa) & $T_m$ (K) & $L$ (meV/atom) & $\Delta V$ (\AA$^3$/atom)
+  & $\mathrm{d}P/\mathrm{d}T$ (GPa/K) & vs.\ input \\
+\midrule
+200 & 1726.9 & 164.90 & $-0.07288$ & $-0.2099$ & $+0.0071$ \\
+220 & 1634.7 & 164.98 & $-0.06663$ & $-0.2427$ & $-0.0257$ \\
+240 & 1542.5 & 163.12 & $-0.05852$ & $-0.2895$ & $-0.0725$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Volume and energy vs.\ temperature}
+Figures~\ref{fig:p200}--\ref{fig:p240} show per-atom $V(T)$ and $U(T)$ with
+linear fits for each phase and a vertical line at $T_m$.
+Blue filled markers: solid (HCP start);
+orange open markers: atomic liquid.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{p200/P200_U_V_vs_T.png}
+\caption{$P{=}200\,\mathrm{GPa}$, $T_m{=}1726.9\,\mathrm{K}$.
+$L{=}164.9\,\mathrm{meV/atom}$,
+$\Delta V{=}-0.0729\,\mathrm{\AA^3/atom}$,
+$\mathrm{d}P/\mathrm{d}T{=}-0.210\,\mathrm{GPa\,K^{-1}}$.}
+\label{fig:p200}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{p220/P220_U_V_vs_T.png}
+\caption{$P{=}220\,\mathrm{GPa}$, $T_m{=}1634.7\,\mathrm{K}$.
+$L{=}165.0\,\mathrm{meV/atom}$,
+$\Delta V{=}-0.0666\,\mathrm{\AA^3/atom}$,
+$\mathrm{d}P/\mathrm{d}T{=}-0.243\,\mathrm{GPa\,K^{-1}}$.}
+\label{fig:p220}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{p240/P240_U_V_vs_T.png}
+\caption{$P{=}240\,\mathrm{GPa}$, $T_m{=}1542.5\,\mathrm{K}$.
+$L{=}163.1\,\mathrm{meV/atom}$,
+$\Delta V{=}-0.0585\,\mathrm{\AA^3/atom}$,
+$\mathrm{d}P/\mathrm{d}T{=}-0.290\,\mathrm{GPa\,K^{-1}}$.}
+\label{fig:p240}
+\end{figure}
+
+\section{Data products}
+\begin{itemize}
+  \item \texttt{clausius\_clapeyron\_latent\_heat.txt} ---
+        columns $(P,\,T_m,\,L,\,\mathrm{d}P/\mathrm{d}T,\,\Delta V)$.
+  \item \texttt{576atoms\_CC\_input\_P\{P\}.txt} ---
+        $T_m$ on the first line, then solid/liquid rows
+        $P,\mathrm{SEM},U,\mathrm{SEM},V,\mathrm{SEM},T,\mathrm{SEM}$.
+  \item \texttt{p\{P\}/P\{P\}\_linear\_fits.txt} ---
+        slopes and intercepts for $U$, $V$, $H$ (total and per-atom).
+  \item \texttt{p\{P\}/P\{P\}\_U\_V\_vs\_T.png} --- figures above.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,14 @@
+# Linear fits at P = 240 GPa, Tm = 1542.543779 K
+# Quantity = slope * T + intercept  (T in K)
+# U,V,H totals for N=576; also reported per-atom
+# phase  quantity  slope  intercept  value_at_Tm  slope_per_atom  intercept_per_atom  value_at_Tm_per_atom
+solid  U_eV  1.1433350123e-01  -8.3775841188e+03  -8.2012196877e+03  1.9849566185e-04  -1.4544416873e+01  -1.4238228625e+01
+solid  V_A3  1.6110770952e-02  9.5490953415e+02  9.7976110365e+02  2.7970088457e-05  1.6578290523e+00  1.7009741383e+00
+solid  H_eV  1.4061906000e-01  -6.9505205072e+03  -6.7336094510e+03  2.4413031250e-04  -1.2066875881e+01  -1.1690294186e+01
+liquid  U_eV  1.4945729444e-01  -8.2872952542e+03  -8.0567508345e+03  2.5947446951e-04  -1.4387665372e+01  -1.3987414643e+01
+liquid  V_A3  -1.9848788506e-03  9.4911280471e+02  9.4605104218e+02  -3.4459702267e-06  1.6477652859e+00  1.6424497260e+00
+liquid  H_eV  1.4781176909e-01  -6.8676605216e+03  -6.6396543967e+03  2.5661765467e-04  -1.1923021739e+01  -1.1527177772e+01
+# At Tm: DeltaV_A3 = -3.3710061469e+01  (-5.8524412273e-02 /atom)
+# At Tm: L_eV = 9.3955054269e+01  (1.6311641366e-01 /atom)
+# At Tm: dP/dT_GPa_per_K = -2.8948995242e-01
+# Input melting-line slope for comparison: -0.217 GPa/K
