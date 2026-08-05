@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Merge lammps.out*.txt thermo for twophase NPT runs into analysis/ CSV."""
-from natsort import natsorted
 import os
+from natsort import natsorted
 import argparse
 import numpy as np
 
-ROOT = "/work/hdd/bcqo/shubhanggoswami/LLPT_Scan/M29/twophase_simulations"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def gen_data_path(P, T, phase="twophase", case="NPT_mliap"):

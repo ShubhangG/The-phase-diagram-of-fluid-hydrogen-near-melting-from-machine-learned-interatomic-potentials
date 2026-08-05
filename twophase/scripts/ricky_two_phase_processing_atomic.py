@@ -45,7 +45,7 @@ import pandas as pd
 from ase import io
 from matplotlib.colors import ListedColormap
 
-ROOT = "/work/hdd/bcqo/shubhanggoswami/LLPT_Scan/M29/twophase_simulations"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def gen_data_path(P, T, phase="twophase", case="NPT_mliap"):
