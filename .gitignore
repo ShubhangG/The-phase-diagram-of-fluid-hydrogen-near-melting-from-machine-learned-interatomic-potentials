@@ -2,6 +2,13 @@
 T*/
 EoS_plots_quantum/
 quantum_correction_results.txt
+lammps_fix_pimd/runs/
+
+# Secrets / credentials
+sshkey*
+*personal_access_token*
+*.pem
+.env
 
 # Python
 __pycache__/
