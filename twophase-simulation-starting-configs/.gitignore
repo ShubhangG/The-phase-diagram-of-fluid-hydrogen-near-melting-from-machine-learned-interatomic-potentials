@@ -1,0 +1,12 @@
+# Large MD outputs (not needed to start DeepMD runs)
+**/dump.*.atom
+**/restart.*
+**/slurm-*.out
+**/lammps.out*.txt
+**/data.final
+**/NPT_mliap/
+**/NPT_deepmd/
+**/analysis/dump.merged.atom
+**/__pycache__/
+*.pyc
+.DS_Store

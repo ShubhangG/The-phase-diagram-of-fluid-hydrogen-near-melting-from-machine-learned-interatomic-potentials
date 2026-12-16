@@ -1,0 +1,15 @@
+# Clausius-Clapeyron NPT scan — melting temperatures
+# Triple point: P_tp = 185 GPa, T_tp = 1796 K
+# Melting slope: dP/dT = -0.217 GPa/K
+# Tm(P) = T_tp + (P - P_tp) / (dP/dT)
+#
+# Window: Tm ± 50 K in steps of 20 K
+# Runtime: 5 ps NPT (dt = 0.5 fs, 10000 steps)
+# Model: M29 MLIAP classical
+# Liquid seed: /work/hdd/bcqo/shubhanggoswami/LLPT_Scan/M29/576atoms/p225/liquid/NPT_mliap/2000/dump.100000.atom
+# Solid seed: hcp from gen_xyz.py (mhcpc_supercell) at each P
+#
+# P_GPa   Tm_K     temperatures
+200       1726.88  1677 1697 1717 1737 1757 1777
+220       1634.71  1585 1605 1625 1645 1665 1685
+240       1542.54  1493 1513 1533 1553 1573 1593
