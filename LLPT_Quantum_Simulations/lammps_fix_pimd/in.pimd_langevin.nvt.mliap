@@ -1,0 +1,37 @@
+# Native LAMMPS fix pimd/langevin NVT (metal units) with MACE ML-IAP.
+# CLI variables (-v): temp_K, nsteps, seed, model_path
+
+variable ibead uloop 99 pad
+
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+atom_modify map yes
+newton on
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+
+read_data data.bead${ibead}
+
+pair_style mliap unified ${model_path} 0
+pair_coeff * * H
+
+# 0.2 fs = 0.0002 ps in metal units
+timestep 0.0002
+
+velocity all create ${temp_K} ${seed} loop geom
+
+# NVT: PILE_L lambda=0.5 tau=10 fs (match i-PI / Stage A NPT thermostat)
+fix 1 all pimd/langevin method nmpimd ensemble nvt integrator obabo thermostat PILE_L ${seed} tau 0.01 temp ${temp_K} scale 0.5 fixcom yes
+
+thermo_style custom step temp f_1[*] vol press
+thermo 10
+thermo_modify norm no
+
+dump 1 all custom 500 dump.bead${ibead}.lammpstrj id type x y z ix iy iz
+dump_modify 1 sort id
+
+run ${nsteps}
+
+write_restart restart.pimd

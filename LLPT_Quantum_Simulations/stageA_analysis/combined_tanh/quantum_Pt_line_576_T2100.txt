@@ -1,0 +1,6 @@
+# Quantum LLPT tanh fit — 576 atoms @ 2100 K (mass=1)
+# Protocol: skip 100 frames (~0.1 ps), block 50 frames (~0.05 ps); SEM=std(blocks)/sqrt(n_blocks)
+# Note: trajectories are only ~0.6–0.7 ps (Stage A 2 ps burn-in not applicable).
+# Case: NPT_mliap_new (non-cubic). n_points=9, RMSE=0.0015304
+# columns: T_K  natoms  Pt_GPa  Pt_err_GPa  D  alpha  kappa  rho_t  n_points  source
+2100   576  141.67042469  0.30195704  0.01199469  0.31557276  0.00161175  0.46724287    9  ipi_noncubic

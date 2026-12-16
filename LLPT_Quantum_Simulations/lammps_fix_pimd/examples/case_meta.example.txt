@@ -1,0 +1,11 @@
+# Example case_meta.txt written by submit_fix_pimd.sh
+case=NPT_fix_pimd_mliap
+temp_K=1600
+press_GPa=170
+mass=1
+phase=atomic
+nbeads=10
+ngpus=4
+nsteps_per_seg=50000
+nsegs=5
+dt_fs=0.2

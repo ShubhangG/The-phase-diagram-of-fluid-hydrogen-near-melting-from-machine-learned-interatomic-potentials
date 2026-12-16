@@ -1,0 +1,30 @@
+# Continue a chained 10 ps segment from write_restart (restart.pimd.*).
+# Re-binds MACE ML-IAP after restart (Python/Torch state is not fully portable).
+# Fix pimd/langevin and atom state come from the restart file.
+
+variable ibead uloop 99 pad
+
+units metal
+
+read_restart restart.pimd
+
+# Re-bind ML potential after restart
+pair_style mliap unified ${model_path} 0
+pair_coeff * * H
+
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+
+timestep 0.0002
+
+thermo_style custom step temp f_1[*] vol press
+thermo 10
+thermo_modify norm no
+
+# Append dump frames (new dump ID; previous dump closed at restart write)
+dump 1 all custom 500 dump.bead${ibead}.lammpstrj id type x y z ix iy iz
+dump_modify 1 append yes sort id
+
+run ${nsteps}
+
+write_restart restart.pimd

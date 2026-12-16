@@ -1,0 +1,37 @@
+# Classical NVT ML-IAP (metal units) — same M29 model as PIMD.
+# CLI variables (-v): temp_K, nsteps, seed, model_path, tdamp
+
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+atom_modify map yes
+newton on
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+
+read_data data.lammps
+
+pair_style mliap unified ${model_path} 0
+pair_coeff * * H
+mass 1 1.008
+
+# Match PIMD timestep (0.2 fs) for a clean pressure comparison
+timestep 0.0002
+
+velocity all create ${temp_K} ${seed} dist gaussian
+velocity all zero linear
+velocity all zero angular
+
+fix 1 all nvt temp ${temp_K} ${temp_K} ${tdamp}
+
+thermo_style custom step time temp pe ke etotal vol density press pxx pyy pzz
+thermo 10
+thermo_modify norm no
+
+dump 1 all custom 500 dump.nvt.lammpstrj id type x y z ix iy iz
+dump_modify 1 sort id
+
+run ${nsteps}
+
+write_restart restart.classical
